@@ -8,4 +8,6 @@ with open("sample.log") as file:
         if status == "FAILED":
             failed_counts[ip] = failed_counts.get(ip, 0) + 1
 
-print(failed_counts)
+for ip, count in failed_counts.items():
+    if count >= 3:
+        print(f"WARNING: {ip} had {count} failed logins")
